@@ -1,0 +1,30 @@
+# ── Virtual environment ──
+.venv/
+venv/
+env/
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+
+# ── Database (berisi data pengguna) ──
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Berkas unggahan Nota Dinas (dokumen asli) ──
+uploads/*
+!uploads/.gitkeep
+
+# ── Environment & secrets ──
+.env
+.env.*
+!.env.example
+
+# ── OS / Editor ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

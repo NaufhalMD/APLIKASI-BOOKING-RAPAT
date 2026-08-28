@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header"><strong>Kelola User</strong></div>
+  <div class="card-body">
+    <form class="row g-2" method="post">
+      <div class="col-md-3"><input name="name" class="form-control" placeholder="Nama" required></div>
+      <div class="col-md-3"><input name="email" class="form-control" placeholder="Email" type="email" required></div>
+      <div class="col-md-2">
+        <select name="role" class="form-select">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+          <option value="kasubag">Kasubag (Approver)</option>
+          <option value="master">Master</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" name="department">
+          <option value="-" selected>-</option>
+          {% for g,opts in DEPT_GROUPS.items() %}
+            <optgroup label="{{g}}">
+              {% for item in opts %}
+                <option value="{{ item }}">{{ item }}</option>
+              {% endfor %}
+            </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2"><input name="password" class="form-control" placeholder="Password (opsional)"></div>
+      <div class="col-12"><button class="btn btn-primary">Tambah</button></div>
+    </form>
+
+    <hr>
+
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead class="table-light">
+          <tr><th>Nama</th><th>Email</th><th>Role</th><th>Bagian</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ u.department }}</td>
+            <td>
+              {% if u.email != 'master@local' %}
+              <form method="post" action="{{ url_for('delete_user', uid=u.id) }}">
+                <button class="btn btn-outline-danger btn-sm">Hapus</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

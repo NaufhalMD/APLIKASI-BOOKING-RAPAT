@@ -1,0 +1,14 @@
+/* Hero */
+.hero {
+  background: linear-gradient(120deg, #0d6efd 0%, #00c6ff 100%);
+  color: #fff;
+  padding: .8rem 1rem;
+  border-radius: .75rem;
+}
+
+/* Table neat */
+.table td, .table th { vertical-align: middle; }
+
+/* Optional dark mode */
+body.dark-mode { background:#121212; color:#e9ecef; }
+body.dark-mode .navbar, body.dark-mode .card, body.dark-mode .table { background:#1e1e1e; color:#e9ecef; border-color:#333; }

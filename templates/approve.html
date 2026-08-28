@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header"><strong>Approve Booking #{{ b.id }}</strong></div>
+  <div class="card-body">
+    <div class="mb-3">
+      <div class="small text-muted">Jadwal</div>
+      <div><strong>{{ b.tanggal.strftime('%d %b %Y') }}</strong> | {{ b.mulai.strftime('%H:%M') }}–{{ b.selesai.strftime('%H:%M') }}</div>
+      <div>Ruang: {{ b.room }}</div>
+      <div>Nama: {{ b.nama }}</div>
+      <div>Bagian: {{ b.department }}</div>
+      <div>Status: <span class="badge bg-warning">{{ b.status }}</span></div>
+      <div class="mt-2">Nota Dinas: {% if b.nd_file %}<a href="{{ url_for('static', filename='../../' + b.nd_file.split('/')[-1]) }}" target="_blank">Lihat file</a>{% else %}-{% endif %}</div>
+    </div>
+
+    <form method="post">
+      <div class="row g-2">
+        <div class="col-md-6">
+          <label class="form-label">Nomor ND</label>
+          <input class="form-control" name="nd_number" placeholder="contoh: 123/ND/2025">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Tanggal ND</label>
+          <input class="form-control" type="date" name="nd_date">
+        </div>
+      </div>
+      <button class="btn btn-success mt-3">Approve</button>
+      <a href="{{ url_for('index', d=b.tanggal.isoformat()) }}" class="btn btn-outline-secondary mt-3">Batal</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header fw-semibold">Registrasi User</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label">Nama</label>
+              <input name="name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" required>
+            </div>
+          </div>
+          <div class="row g-2 mt-1">
+            <div class="col-md-6">
+              <label class="form-label">Password</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Role</label>
+              <select name="role" class="form-select">
+                {% if user_count == 0 %}
+                  <option value="approver">approver (Kasubag Umum)</option>
+                  <option value="admin">admin</option>
+                  <option value="user" selected>user</option>
+                {% else %}
+                  <option value="user" selected>user</option>
+                  <option value="admin">admin</option>
+                  <option value="approver">approver</option>
+                {% endif %}
+              </select>
+            </div>
+          </div>
+          <div class="mt-2">
+            <label class="form-label">Bagian/Department</label>
+            <select name="department" class="form-select">
+              <option value="">- pilih -</option>
+              {% for d in departments %}
+                <option value="{{ d }}">{{ d }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="d-grid mt-3"><button class="btn btn-primary">Simpan</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
